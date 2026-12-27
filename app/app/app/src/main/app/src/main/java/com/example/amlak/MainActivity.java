@@ -2,8 +2,8 @@ package com.example.amlak;
 
 import android.app.Activity;
 import android.os.Bundle;
-import android.widget.TextView;
-import android.view.Gravity;
+import android.widget.Button;
+import android.widget.Toast;
 
 public class MainActivity extends Activity {
 
@@ -11,11 +11,21 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        TextView textView = new TextView(this);
-        textView.setText("به اپلیکیشن املاک خوش آمدید");
-        textView.setTextSize(22);
-        textView.setGravity(Gravity.CENTER);
+        setContentView(R.layout.activity_main);
 
-        setContentView(textView);
+        Button btnAds = findViewById(R.id.btnAds);
+        Button btnAdd = findViewById(R.id.btnAdd);
+
+        btnAds.setOnClickListener(v ->
+            Toast.makeText(this,
+                "بخش آگهی‌های املاک به‌زودی فعال می‌شود",
+                Toast.LENGTH_SHORT).show()
+        );
+
+        btnAdd.setOnClickListener(v ->
+            Toast.makeText(this,
+                "بخش ثبت آگهی به‌زودی فعال می‌شود",
+                Toast.LENGTH_SHORT).show()
+        );
     }
 }
